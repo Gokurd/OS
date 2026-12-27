@@ -48,7 +48,7 @@ jobs:
         env:
           KERNEL_BUILD_DIR: $GITHUB_WORKSPACE/linux-4.9.337
         run: |
-          sudo -E bash ./build.sh
+          sudo env KERNEL_BUILD_DIR="$GITHUB_WORKSPACE/linux-4.9.337" bash ./build.sh
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
